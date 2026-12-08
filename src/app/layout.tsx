@@ -1,18 +1,24 @@
-
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { Inter } from "next/font/google";
 
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Professional Portfolio | Technology & Business Intelligence",
-    template: "%s | Professional Portfolio",
+    default: "Tinashe Leon | Technology & Business Intelligence",
+    template: "%s | Tinashe Leon",
   },
   description:
     "Professional portfolio showcasing Power BI, business intelligence, C#, .NET, SQL Server and software development projects.",
-  applicationName: "Professional Portfolio",
+  applicationName: "Tinashe Leon Portfolio",
   keywords: [
     "Power BI",
     "Business Intelligence",
@@ -28,8 +34,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1120" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
 };
 
@@ -40,10 +46,8 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen antialiased">
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+      <body className={`${inter.variable} min-h-screen antialiased`}>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

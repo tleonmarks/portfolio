@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 const technologies = [
@@ -35,18 +35,31 @@ export default function HomePage() {
     <main className="min-h-screen">
       <header className="sticky top-0 z-50 border-b border-(--border) bg-(--header) backdrop-blur-xl">
         <div className="container-main flex h-16 items-center justify-between">
-          <Link href="/" aria-label="Home" className="text-lg font-bold tracking-tight">
-            PORTFOLIO<span className="text-blue-600">.</span>
+          <Link
+            href="/"
+            aria-label="Home"
+            className="text-lg font-bold tracking-tight"
+          >
+            TINASHE LEON<span className="text-blue-600">.</span>
           </Link>
 
           <div className="flex items-center gap-3">
-            <a href="#projects" className="hidden text-sm font-medium text-(--muted-foreground) hover:text-foreground sm:block">
+            <a
+              href="#projects"
+              className="hidden text-sm font-medium text-(--muted-foreground) hover:text-foreground sm:block"
+            >
               Projects
             </a>
-            <a href="#expertise" className="hidden text-sm font-medium text-(--muted-foreground) hover:text-foreground sm:block">
+            <a
+              href="#expertise"
+              className="hidden text-sm font-medium text-(--muted-foreground) hover:text-foreground sm:block"
+            >
               Expertise
             </a>
-            <a href="#contact" className="hidden text-sm font-medium text-(--muted-foreground) hover:text-foreground sm:block">
+            <a
+              href="#contact"
+              className="hidden text-sm font-medium text-(--muted-foreground) hover:text-foreground sm:block"
+            >
               Contact
             </a>
             <ThemeToggle />
@@ -56,16 +69,11 @@ export default function HomePage() {
 
       <section className="container-main flex min-h-[calc(100svh-4rem)] flex-col justify-center py-20">
         <div className="max-w-4xl">
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--surface) px-4 py-2 text-xs font-semibold tracking-wide text-(--muted-foreground)">
-            <span className="size-2 rounded-full bg-blue-500" />
-            TECHNOLOGY & BUSINESS INTELLIGENCE
-          </div>
-
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-blue-600 dark:text-blue-400">
             Software Development | Data Analytics | IT Systems
           </p>
 
-          <h1 className="max-w-4xl text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="max-w-3xl text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl md:text-6xl">
             Turning data and technology into{" "}
             <span className="text-blue-600 dark:text-blue-400">
               business value.
@@ -183,21 +191,23 @@ export default function HomePage() {
 
           <div className="flex flex-wrap gap-3">
             <a
-              href="https://github.com/"
+              href="https://github.com/tleonmarks"
               target="_blank"
               rel="noopener noreferrer"
               className="flex min-h-12 items-center justify-center rounded-xl border border-(--border) px-5 text-sm font-semibold hover:bg-(--muted)"
             >
-              GitHub <span className="ml-2"><ArrowRight size={15} /></span>
+              GitHub
+              <ArrowUpRight size={15} className="ml-2" aria-hidden="true" />
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/tleon"
               target="_blank"
               rel="noopener noreferrer"
               className="flex min-h-12 items-center justify-center rounded-xl border border-(--border) px-5 text-sm font-semibold hover:bg-(--muted)"
             >
-              LinkedIn <span className="ml-2"><ArrowRight size={15} /></span>
+              LinkedIn
+              <ArrowUpRight size={15} className="ml-2" aria-hidden="true" />
             </a>
           </div>
         </div>

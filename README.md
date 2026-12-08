@@ -2,13 +2,13 @@
 
 A personal portfolio showcasing business intelligence, data analytics and software development work.
 
-**Live site:** https://tleonmarks.github.io/portfolio/
+**Live site:** https://YOUR-PROJECT.vercel.app
 
 ## Platforms
 
 | Component | Platform |
 | --- | --- |
-| Portfolio website | GitHub Pages |
+| Portfolio website | Vercel |
 | Interactive dashboards | Power BI |
 | Project source files | GitHub |
 | Professional profile | LinkedIn |
@@ -17,7 +17,7 @@ A personal portfolio showcasing business intelligence, data analytics and softwa
 
 ## Tech Stack
 
-- [Next.js](https://nextjs.org/) (App Router, static export)
+- [Next.js](https://nextjs.org/) (App Router)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
 - [shadcn/ui](https://ui.shadcn.com/)
@@ -30,7 +30,7 @@ A personal portfolio showcasing business intelligence, data analytics and softwa
 - Light and dark theme with system preference support
 - Featured projects with Power BI dashboard previews
 - Accessible markup (labels, focus states, semantic sections)
-- Static export, so it is fast and free to host
+- Automatic deployments and preview URLs for every branch
 
 ## Getting Started
 
@@ -51,7 +51,8 @@ Open http://localhost:3000.
 | --- | --- |
 | `npm run dev` | Start the development server |
 | `npm run lint` | Run ESLint |
-| `npm run build` | Create the static export in `out/` |
+| `npm run build` | Create a production build |
+| `npm run start` | Run the production build locally |
 
 ## Project Structure
 
@@ -68,21 +69,24 @@ public/
 
 ## Deployment
 
-The site is deployed to GitHub Pages with GitHub Actions on every push to `main`.
+The site is hosted on [Vercel](https://vercel.com/) and connected to this repository.
 
-1. In the repository, go to **Settings → Pages**.
-2. Under **Source**, select **GitHub Actions**.
-3. Push to `main`. The workflow in `.github/workflows/deploy.yml` builds and publishes the site.
+- Every push to `main` deploys to production.
+- Every branch and pull request gets its own preview URL.
 
-The site is served from the `/portfolio` path, which is set as `basePath` in `next.config.ts`.
+To deploy your own copy:
+
+1. Sign in at https://vercel.com with GitHub.
+2. Click **Add New → Project** and import this repository.
+3. Keep the default settings (Vercel detects Next.js) and click **Deploy**.
 
 ## Dashboards
 
-Power BI reports are published from Power BI Service and embedded in the project pages. Source files (`.pbix`, data models and documentation) are kept in this repository under `projects/`.
+Power BI reports are published from Power BI Service and embedded in the project pages. Source files (`.prix`, data models and documentation) are kept in this repository under `projects/`.
 
 ## Contact
 
-- Email: tleonmarks@gmail.com.com
+- Email: tleonmarks@gmail.com
 - LinkedIn: https://www.linkedin.com/in/tleon
 - GitHub: https://github.com/tleonmarks
 - CV: [Download PDF](public/cv.pdf)
