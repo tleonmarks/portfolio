@@ -1,8 +1,8 @@
-# Professional Portfolio
+# Tinashe Leon | Professional Portfolio
 
 A personal portfolio showcasing business intelligence, data analytics and software development work.
 
-**Live site:** https://tleonportfolio.vercel.app
+**Live site:** https://YOUR-PROJECT.vercel.app
 
 ## Platforms
 
@@ -19,18 +19,19 @@ A personal portfolio showcasing business intelligence, data analytics and softwa
 
 - [Next.js](https://nextjs.org/) (App Router)
 - [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
+- [Tailwind CSS](https://tailwindcss.com/) v4
 - [shadcn/ui](https://ui.shadcn.com/)
 - [next-themes](https://github.com/pacocoursey/next-themes) for light and dark mode
-- [y](https://lucide.dev/) icons
+- [Lucide](https://lucide.dev/) icons
 
 ## Features
 
-- Responsive layout for desktop, tablet and mobile
+- Responsive layout with a mobile navigation menu
 - Light and dark theme with system preference support
-- Featured projects with Power BI dashboard previews
+- About, expertise and featured project sections
+- Downloadable CV and direct email contact
 - Accessible markup (labels, focus states, semantic sections)
-- Automatic deployments and preview URLs for every branch
+- Automatic deployments and preview URLs on Vercel
 
 ## Getting Started
 
@@ -58,39 +59,28 @@ Open http://localhost:3000.
 
 ```
 src/
-  app/            Pages, layout and global styles
+  app/              Pages, layout, global styles, robots and sitemap
   components/
-    theme/        Theme provider and toggle
-    ui/           shadcn/ui components
+    layout/         Mobile navigation
+    sections/       About, projects, hero visual
+    theme/          Theme provider and toggle
+    ui/             shadcn/ui components
+  data/             Project data
+  lib/              Utilities
 public/
-  cv.pdf          Downloadable CV
-  projects/       Dashboard screenshots
+  Tinashe_Leon_Makarabgwa.pdf   CV
+  projects/                     Dashboard screenshots
 ```
 
 ## Deployment
 
-The site is hosted on [Vercel](https://vercel.com/) and connected to this repository.
+Hosted on [Vercel](https://vercel.com/) and connected to this repository.
 
 - Every push to `main` deploys to production.
-- Every branch and pull request gets its own preview URL.
-
-To deploy your own copy:
-
-1. Sign in at https://vercel.com with GitHub.
-2. Click **Add New → Project** and import this repository.
-3. Keep the default settings (Vercel detects Next.js) and click **Deploy**.
-
-## Dashboards
-
-Power BI reports are published from Power BI Service and embedded in the project pages. Source files (`.prix`, data models and documentation) are kept in this repository under `projects/`.
+- Every branch and pull request gets a preview URL.
 
 ## Contact
 
 - Email: tleonmarks@gmail.com
-- LinkedIn: https://www.linkedin.com/in/tleon
+- LinkedIn: https://www.linkedin.com/in/YOUR-PROFILE
 - GitHub: https://github.com/tleonmarks
-- CV: [Download PDF](public/cv.pdf)
-
-## License
-
-MIT, see [LICENSE](LICENSE).
