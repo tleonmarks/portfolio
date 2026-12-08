@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { MobileNav } from "@/components/layout/mobile-nav";
 import {
   Card,
   CardContent,
@@ -50,30 +51,31 @@ const navLinks = [
 export default function HomePage() {
   return (
     <main className="min-h-screen">
-      <header className="sticky top-0 z-50 border-b border-border bg-(--header) backdrop-blur-xl">
-        <div className="container-main flex h-16 items-center justify-between">
-          <Link
-            href="/"
-            aria-label="Home"
-            className="text-lg font-bold tracking-tight"
-          >
-            TINASHE LEON<span className="text-blue-600">.</span>
-          </Link>
+   <header className="sticky top-0 z-50 border-b border-border bg-(--header) backdrop-blur-xl">
+  <div className="container-main flex h-16 items-center justify-between">
+    <Link
+      href="/"
+      aria-label="Home"
+      className="text-lg font-bold tracking-tight"
+    >
+      TINASHE LEON<span className="text-blue-600">.</span>
+    </Link>
 
-          <div className="flex items-center gap-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:block"
-              >
-                {link.label}
-              </a>
-            ))}
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+    <div className="flex items-center gap-3">
+      {navLinks.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:block"
+        >
+          {link.label}
+        </a>
+      ))}
+      <ThemeToggle />
+      <MobileNav links={navLinks} />
+    </div>
+  </div>
+</header>
 
       <section className="container-main flex min-h-[calc(100svh-4rem)] flex-col justify-center py-20">
         <div className="max-w-4xl">
