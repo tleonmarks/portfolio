@@ -2,7 +2,7 @@
 
 A personal portfolio showcasing business intelligence, data analytics and software development work.
 
-**Live site:** https://YOUR-PROJECT.vercel.app
+**Live site:** https://tleonportfolio.vercel.app
 
 ## Platforms
 
@@ -22,7 +22,7 @@ A personal portfolio showcasing business intelligence, data analytics and softwa
 - [Tailwind CSS](https://tailwindcss.com/)
 - [shadcn/ui](https://ui.shadcn.com/)
 - [next-themes](https://github.com/pacocoursey/next-themes) for light and dark mode
-- [Lucide](https://lucide.dev/) icons
+- [y](https://lucide.dev/) icons
 
 ## Features
 
