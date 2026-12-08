@@ -1,18 +1,12 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 
+import { MobileNav } from "@/components/layout/mobile-nav";
+import { AboutSection } from "@/components/sections/about";
+import { ProjectsSection } from "@/components/sections/projects";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MobileNav } from "@/components/layout/mobile-nav";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 
 const technologies = [
   "Power BI",
@@ -25,24 +19,8 @@ const technologies = [
   "Next.js",
 ];
 
-const projects = [
-  {
-    number: "01",
-    title: "Business Intelligence",
-    description:
-      "Interactive Power BI dashboards, data modelling and business performance reporting.",
-    technology: "Power BI · DAX · Power Query",
-  },
-  {
-    number: "02",
-    title: "IT Asset Management",
-    description:
-      "An IT asset management application covering asset lifecycle, allocation and reporting.",
-    technology: "C# · ASP.NET Core · SQL Server",
-  },
-];
-
 const navLinks = [
+  { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
   { href: "#expertise", label: "Expertise" },
   { href: "#contact", label: "Contact" },
@@ -51,31 +29,31 @@ const navLinks = [
 export default function HomePage() {
   return (
     <main className="min-h-screen">
-   <header className="sticky top-0 z-50 border-b border-border bg-(--header) backdrop-blur-xl">
-  <div className="container-main flex h-16 items-center justify-between">
-    <Link
-      href="/"
-      aria-label="Home"
-      className="text-lg font-bold tracking-tight"
-    >
-      TINASHE LEON<span className="text-blue-600">.</span>
-    </Link>
+      <header className="sticky top-0 z-50 border-b border-border bg-(--header) backdrop-blur-xl">
+        <div className="container-main flex h-16 items-center justify-between">
+          <Link
+            href="/"
+            aria-label="Home"
+            className="text-lg font-bold tracking-tight"
+          >
+            TINASHE LEON<span className="text-blue-600">.</span>
+          </Link>
 
-    <div className="flex items-center gap-3">
-      {navLinks.map((link) => (
-        <a
-          key={link.href}
-          href={link.href}
-          className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:block"
-        >
-          {link.label}
-        </a>
-      ))}
-      <ThemeToggle />
-      <MobileNav links={navLinks} />
-    </div>
-  </div>
-</header>
+          <div className="flex items-center gap-3">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hidden text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:block"
+              >
+                {link.label}
+              </a>
+            ))}
+            <ThemeToggle />
+            <MobileNav links={navLinks} />
+          </div>
+        </div>
+      </header>
 
       <section className="container-main flex min-h-[calc(100svh-4rem)] flex-col justify-center py-20">
         <div className="max-w-4xl">
@@ -125,6 +103,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <AboutSection />
+
       <section
         id="expertise"
         className="border-y border-border bg-(--surface) py-16"
@@ -148,47 +128,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="projects" className="container-main section-spacing">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
-          Selected work
-        </p>
-
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Featured projects
-        </h2>
-
-        <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">
-          Practical solutions across business intelligence, software
-          development and database management.
-        </p>
-
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {projects.map((project) => (
-            <Card
-              key={project.number}
-              className="transition-all duration-200 hover:-translate-y-1 hover:border-blue-500/50"
-            >
-              <CardHeader>
-                <p className="text-sm font-semibold text-blue-600 dark:text-blue-400">
-                  PROJECT {project.number}
-                </p>
-                <CardTitle className="mt-4 text-xl font-bold tracking-tight">
-                  {project.title}
-                </CardTitle>
-                <CardDescription className="mt-1 leading-7">
-                  {project.description}
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent />
-
-              <CardFooter className="border-t border-border pt-5 text-xs font-medium text-muted-foreground">
-                {project.technology}
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-      </section>
+      <ProjectsSection />
 
       <section
         id="contact"
