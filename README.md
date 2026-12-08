@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Professional Portfolio
+
+A personal portfolio showcasing business intelligence, data analytics and software development work.
+
+**Live site:** https://tleonmarks.github.io/portfolio/
+
+## Platforms
+
+| Component | Platform |
+| --- | --- |
+| Portfolio website | GitHub Pages |
+| Interactive dashboards | Power BI |
+| Project source files | GitHub |
+| Professional profile | LinkedIn |
+| CV | PDF |
+| Contact | Professional email |
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org/) (App Router, static export)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/)
+- [next-themes](https://github.com/pacocoursey/next-themes) for light and dark mode
+- [Lucide](https://lucide.dev/) icons
+
+## Features
+
+- Responsive layout for desktop, tablet and mobile
+- Light and dark theme with system preference support
+- Featured projects with Power BI dashboard previews
+- Accessible markup (labels, focus states, semantic sections)
+- Static export, so it is fast and free to host
 
 ## Getting Started
 
-First, run the development server:
+Requirements: Node.js 20 or later.
 
 ```bash
+git clone https://github.com/tleonmarks/portfolio.git
+cd portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create the static export in `out/` |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/            Pages, layout and global styles
+  components/
+    theme/        Theme provider and toggle
+    ui/           shadcn/ui components
+public/
+  cv.pdf          Downloadable CV
+  projects/       Dashboard screenshots
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The site is deployed to GitHub Pages with GitHub Actions on every push to `main`.
 
-## Deploy on Vercel
+1. In the repository, go to **Settings → Pages**.
+2. Under **Source**, select **GitHub Actions**.
+3. Push to `main`. The workflow in `.github/workflows/deploy.yml` builds and publishes the site.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The site is served from the `/portfolio` path, which is set as `basePath` in `next.config.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Dashboards
+
+Power BI reports are published from Power BI Service and embedded in the project pages. Source files (`.pbix`, data models and documentation) are kept in this repository under `projects/`.
+
+## Contact
+
+- Email: tleonmarks@gmail.com.com
+- LinkedIn: https://www.linkedin.com/in/tleon
+- GitHub: https://github.com/tleonmarks
+- CV: [Download PDF](public/cv.pdf)
+
+## License
+
+MIT, see [LICENSE](LICENSE).
