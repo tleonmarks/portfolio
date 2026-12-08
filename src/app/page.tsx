@@ -1,12 +1,25 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Download,
+  Mail,
+} from "lucide-react";
 
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { AboutSection } from "@/components/sections/about";
+import { HeroVisual } from "@/components/sections/hero-visual";
 import { ProjectsSection } from "@/components/sections/projects";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+
+const email = "tleonmarks@gmail.com";
+const cvFile = "/Tinashe_Leon_Makarabgwa.pdf"; // file lives in public/
+const cvDownloadName = "Tinashe_Leon_Makarabgwa.pdf";
+const githubUrl = "https://github.com/tleonmarks";
+const linkedinUrl = "https://www.linkedin.com/in/YOUR-PROFILE";
 
 const technologies = [
   "Power BI",
@@ -56,50 +69,66 @@ export default function HomePage() {
       </header>
 
       <section className="container-main flex min-h-[calc(100svh-4rem)] flex-col justify-center py-20">
-        <div className="max-w-4xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-blue-600 dark:text-blue-400">
-            Software Development | Data Analytics | IT Systems
-          </p>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-blue-600 dark:text-blue-400">
+              Software Development | Data Analytics | IT Systems
+            </p>
 
-          <h1 className="max-w-3xl text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl md:text-6xl">
-            Turning data and technology into{" "}
-            <span className="text-blue-600 dark:text-blue-400">
-              business value.
-            </span>
-          </h1>
+            <h1 className="max-w-3xl text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl md:text-6xl">
+              Turning data and technology into{" "}
+              <span className="text-blue-600 dark:text-blue-400">
+                business value.
+              </span>
+            </h1>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-            I develop software solutions, build business intelligence
-            dashboards and work with data to support informed business
-            decisions.
-          </p>
+            <p className="mt-7 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
+              I develop software solutions, build business intelligence
+              dashboards and work with data to support informed business
+              decisions.
+            </p>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button
-              asChild
-              size="lg"
-              className="h-12 rounded-xl bg-blue-600 px-6 text-white hover:bg-blue-700"
-            >
-              <a href="#projects">
-                Explore my projects
-                <ArrowRight aria-hidden="true" />
-              </a>
-            </Button>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button
+                asChild
+                size="lg"
+                className="h-12 rounded-xl bg-blue-600 px-6 text-white hover:bg-blue-700"
+              >
+                <a href="#projects">
+                  Explore my projects
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              </Button>
 
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="h-12 rounded-xl px-6"
-            >
-              <a href="#contact">Get in touch</a>
-            </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="h-12 rounded-xl px-6"
+              >
+                <a href="#contact">Get in touch</a>
+              </Button>
+
+              <Button
+                asChild
+                variant="ghost"
+                size="lg"
+                className="h-12 rounded-xl px-6"
+              >
+                <a href={cvFile} download={cvDownloadName}>
+                  <Download aria-hidden="true" />
+                  Download CV
+                </a>
+              </Button>
+            </div>
+
+            <div className="mt-16 flex items-center gap-3 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+              <ArrowDown size={15} aria-hidden="true" />
+              Explore portfolio
+            </div>
           </div>
 
-          <div className="mt-20 flex items-center gap-3 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            <ArrowDown size={15} aria-hidden="true" />
-            Explore portfolio
-          </div>
+          <HeroVisual />
         </div>
       </section>
 
@@ -143,7 +172,14 @@ export default function HomePage() {
               Let&apos;s connect.
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Explore my work and professional background.
+              Explore my work and professional background, or reach me at{" "}
+              <a
+                href={`mailto:${email}`}
+                className="font-medium text-foreground underline-offset-4 hover:underline"
+              >
+                {email}
+              </a>
+              .
             </p>
           </div>
 
@@ -153,7 +189,7 @@ export default function HomePage() {
               size="lg"
               className="h-12 rounded-xl bg-blue-600 px-5 text-white hover:bg-blue-700"
             >
-              <a href="mailto:your.name@example.com">
+              <a href={`mailto:${email}`}>
                 <Mail aria-hidden="true" />
                 Email me
               </a>
@@ -165,11 +201,19 @@ export default function HomePage() {
               size="lg"
               className="h-12 rounded-xl px-5"
             >
-              <a
-                href="https://github.com/tleonmarks"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={cvFile} download={cvDownloadName}>
+                <Download aria-hidden="true" />
+                Download CV
+              </a>
+            </Button>
+
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-12 rounded-xl px-5"
+            >
+              <a href={githubUrl} target="_blank" rel="noopener noreferrer">
                 GitHub
                 <ArrowUpRight aria-hidden="true" />
               </a>
@@ -181,11 +225,7 @@ export default function HomePage() {
               size="lg"
               className="h-12 rounded-xl px-5"
             >
-              <a
-                href="https://www.linkedin.com/in/YOUR-PROFILE"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
                 LinkedIn
                 <ArrowUpRight aria-hidden="true" />
               </a>

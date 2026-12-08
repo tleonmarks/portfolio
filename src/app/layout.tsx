@@ -11,7 +11,11 @@ const inter = Inter({
   display: "swap",
 });
 
+// Replace with your real Vercel URL (or custom domain)
+const siteUrl = "https://YOUR-PROJECT.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Tinashe Leon | Technology & Business Intelligence",
     template: "%s | Tinashe Leon",
@@ -19,6 +23,7 @@ export const metadata: Metadata = {
   description:
     "Professional portfolio showcasing Power BI, business intelligence, C#, .NET, SQL Server and software development projects.",
   applicationName: "Tinashe Leon Portfolio",
+  authors: [{ name: "Tinashe Leon" }],
   keywords: [
     "Power BI",
     "Business Intelligence",
@@ -28,6 +33,20 @@ export const metadata: Metadata = {
     "SQL Server",
     "Software Development",
   ],
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "Tinashe Leon Portfolio",
+    title: "Tinashe Leon | Technology & Business Intelligence",
+    description:
+      "Power BI dashboards, data analytics and software development projects.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tinashe Leon | Technology & Business Intelligence",
+    description:
+      "Power BI dashboards, data analytics and software development projects.",
+  },
 };
 
 export const viewport: Viewport = {
